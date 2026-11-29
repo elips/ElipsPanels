@@ -49,6 +49,8 @@ local LEVEL_ROWS = {
     { key = "kills", label = "Kills to level" },
     { key = "togo", label = "XP to go" },
     { key = "rested", label = "Rested" },
+    { key = "food", label = "Food XP" },      -- XPBuffs.lua
+    { key = "camp", label = "Camp" },
 }
 local GOLD_ROWS = {
     { key = "goldRate", label = "Gold per hour" },
@@ -377,6 +379,10 @@ local function LevelFigures()
     values.togo = togo and Commas(togo) or "-"
     local rested = ns.Num(Call("GetXPExhaustion"))
     values.rested = (rested and rested > 0 and most and most > 0) and string.format("%d%%", rested * 100 / most + 0.5) or "none"
+    if ns.XPBuffRows then
+        local buffs = ns.XPBuffRows()
+        values.food, values.camp = buffs.food, buffs.camp
+    end
     local share = (now and most and most > 0) and string.format("%.1f%%", now * 100 / most) or ""
     return level and ("Level " .. level) or "Level", share, values
 end
@@ -458,9 +464,15 @@ local function Fill(rows, title, share, values)
             line.value:ClearAllPoints()
             line.value:SetPoint("TOPRIGHT", -PAD, -TITLE - 3 - (used - 1) * ROW)
             line.label:SetText(row.label)
+            -- A value can carry its own color: { text, { r, g, b } }.
+            local color
+            if type(text) == "table" then
+                text, color = text[1], text[2]
+            end
             line.value:SetText(text)
             local quiet = text == "-" or text == "none"
-            line.value:SetTextColor((quiet and DIM or VALUE)[1], (quiet and DIM or VALUE)[2], (quiet and DIM or VALUE)[3])
+            color = color or (quiet and DIM or VALUE)
+            line.value:SetTextColor(color[1], color[2], color[3])
             line.label:Show()
             line.value:Show()
         end

@@ -79,6 +79,8 @@ While you level:
 | Kills to level | At that average |
 | XP to go | |
 | Rested | Your rested XP, as a share of a level |
+| Food XP | Time left on your Well Fed buff (cooked food's 5% more XP from kills), or "Eat!" in red |
+| Camp | Time left on your Camp Benefits buff, or "Camp!" in red |
 
 At the level cap it shows gold instead:
 
@@ -91,6 +93,7 @@ At the level cap it shows gold instead:
 | Session | How long it has been running |
 | Purse | What you have |
 
+- **Food and camp notices**: while you level, a notice in the middle of the screen when you have no Well Fed or no Camp Benefits: when it runs out, then again every 5 minutes while it's missing (or every 10 or 15, or only when it runs out: Leveling tab, where each can be switched off). Never in a fight, while resting (an inn or a city), in a dungeon or raid (Forever's dungeons pay their XP through quests), on a flight or while dead. Buffs are read out of combat (the game hides them in a fight); in a fight the time left keeps counting down. Any Well Fed counts: the game doesn't say which carry the XP, and most cooked food does.
 - **Show** (Leveling tab): Automatic (leveling until the cap, gold from then on), Gold always, or Leveling only (nothing at the cap). Each row can be unticked there.
 - **New session** (the same tab, or `/ep leveling reset`): XP per hour, gold per hour, the loot tally and the kills start again, on the information bar too.
 - **Time at this level** is counted by the panel from then on (only while you're logged in, as the game counts it). The first time, for each character, and after leveling with the addon off, the game is asked for it once, which also prints its /played lines in chat. `/ep leveling played` asks again; typing `/played` yourself does the same.
@@ -134,6 +137,7 @@ These panels were part of ArchDruid. The first time each runs here, the settings
 | `Group.lua` | Group mana and raid cooldowns |
 | `Rebuff.lua` | The Rebuff List and its buff key |
 | `Threat.lua` | The threat panel above the target frame |
+| `XPBuffs.lua` | The Leveling panel's food and camp rows, and their notices |
 | `Leveling.lua` | The leveling panel (and its gold figures at the level cap) |
 | `Bindings.xml` | The buff key's place under Key Bindings |
 | `Options.lua` | The settings window |

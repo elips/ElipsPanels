@@ -442,6 +442,13 @@ ns.panelSwitches[#ns.panelSwitches + 1] = { "Leveling panel",
     end,
     "A small panel of leveling numbers (XP per hour, time to level, XP per kill and so on); at the level cap, the same for gold. Same as /ep leveling." }
 
+local REMIND_EVERY = {
+    { 0, "When it ends" },
+    { 5, "Every 5 min" },
+    { 10, "Every 10 min" },
+    { 15, "Every 15 min" },
+}
+
 local LEVELING_WHAT = {
     { "auto", "Automatic" },
     { "gold", "Gold always" },
@@ -450,7 +457,7 @@ local LEVELING_WHAT = {
 
 ns.AddTab("leveling", "Leveling", function(page, x, y)
     local leveling = ns.LevelingSettings()
-    y = K.Para(page, "A small panel of numbers for the session (the information bar's session: it starts when you log in). While you level: XP per hour, the time to the next level at that rate, the time played at this level, XP per kill (over your last 10 kills) and the kills left at that, XP to go, and your rested XP. At the level cap it shows gold instead: gold per hour, what the session has earned, coin, loot (with Auctionator) and your purse. /ep move moves it; the switch is on General.", x, y, 620)
+    y = K.Para(page, "A small panel of numbers for the session (the information bar's session: it starts when you log in). While you level: XP per hour, the time to the next level at that rate, the time played at this level, XP per kill (over your last 10 kills) and the kills left at that, XP to go, your rested XP, and how long your XP food (Well Fed) and Camp Benefits have left. At the level cap it shows gold instead: gold per hour, what the session has earned, coin, loot (with Auctionator) and your purse. /ep move moves it; the switch is on General.", x, y, 620)
     y = y - 4
     Choice(page, "Show", x, y, LEVELING_WHAT,
         function() return leveling.what or "auto" end,
@@ -476,6 +483,22 @@ ns.AddTab("leveling", "Leveling", function(page, x, y)
     end
     Rows(ns.LEVELING_ROWS, x, y)
     Rows(ns.LEVELING_GOLD_ROWS, x + 320, y)
+    -- Under the gold rows: the food and camp notices (XPBuffs.lua).
+    local buffs = ns.XPBuffSettings()
+    local gy = y - math.ceil(#ns.LEVELING_GOLD_ROWS / 2) * 24 - 10
+    K.Header(page, "Food and camp notices", x + 320, gy)
+    gy = gy - 22
+    K.Check(page, "XP food", x + 320, gy, function() return buffs.food ~= false end,
+        function(checked) buffs.food = checked end,
+        "While you level, a notice in the middle of the screen when you have no Well Fed buff (cooked food's 5% more XP from kills).")
+    K.Check(page, "Camping", x + 470, gy, function() return buffs.camp ~= false end,
+        function(checked) buffs.camp = checked end,
+        "While you level, a notice in the middle of the screen when you have no Camp Benefits buff.")
+    gy = gy - 30
+    Choice(page, "Remind again", x + 320, gy, REMIND_EVERY,
+        function() return tonumber(buffs.every) or 5 end,
+        function(value) buffs.every = value end,
+        "After the first notice, how often it says so again while the buff is missing. Never in a fight, while resting (an inn or a city), in a dungeon or raid, on a flight or while dead.")
     y = y - math.ceil(#ns.LEVELING_ROWS / 2) * 24 - 10
     K.Button(page, "New session", 110, x, y, function()
         ns.InfoRestart()
