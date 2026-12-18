@@ -320,7 +320,10 @@ local function NewPanel(spec)
     panel:SetClampedToScreen(true)
     W.PanelBackdrop(panel, 0.88)
     W.ThemePanel(panel, nil, W.NATURE)
-    if spec.quiet ~= false then
+    if spec.quiet == "outside" then
+        -- Out of the way in a fight, except in a dungeon or a raid.
+        W.QuietInCombat(panel, nil, W.InDungeonOrRaid)
+    elseif spec.quiet ~= false then
         W.QuietInCombat(panel)   -- out of the way in a fight; the mouse brings it back
     end
     local small = spec.header ~= nil and spec.header < HEADER
@@ -1303,6 +1306,7 @@ local function EnsurePanels()
     cooldownPanel = NewPanel({
         name = "ElipsPanelsGroupCooldowns", title = "Raid cooldowns", width = COOLDOWN_WIDTH, key = "groupCooldowns",
         label = "Raid cooldowns", spot = COOLDOWN_SPOT, settings = function() return Settings().cooldowns end,
+        quiet = "outside",   -- (in a dungeon or a raid it's for the fight: it stays)
         hint = "Who has each cooldown ready, and how long until the others' are back. Point at a line for everyone.",
     })
 end

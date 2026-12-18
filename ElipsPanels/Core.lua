@@ -262,7 +262,7 @@ local function QuietPass()
     for frame, entry in pairs(quiet) do
         local also = entry.also and entry.also() or nil
         local want = 1
-        if active then
+        if active and not (entry.stay and entry.stay()) then
             if QuietOver(frame, also) then
                 if not entry.keep or now >= entry.keep then
                     W.quietStats.shows = W.quietStats.shows + 1
@@ -300,10 +300,18 @@ local function QuietPass()
 end
 
 -- `also`: a function giving a second frame that belongs with this one (a
--- list that opens under it), or nil.
-function W.QuietInCombat(frame, also)
+-- list that opens under it), or nil. `stay`: a function that, while it says
+-- true, keeps the panel shown in a fight anyway, or nil.
+function W.QuietInCombat(frame, also, stay)
     quiet[frame] = quiet[frame] or {}
     quiet[frame].also = also or quiet[frame].also
+    quiet[frame].stay = stay or quiet[frame].stay
+end
+
+-- In a dungeon or a raid.
+function W.InDungeonOrRaid()
+    local ok, inside, kind = pcall(IsInInstance)
+    return ok and inside and (kind == "party" or kind == "raid") or false
 end
 
 -- The setting changed, or a fight began or ended.

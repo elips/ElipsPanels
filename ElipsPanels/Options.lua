@@ -99,7 +99,7 @@ ns.AddTab("general", "General", function(page, x, y)
             db.quietPanels = checked
             ns.W.ApplyQuiet()
         end,
-        "In combat the panels fade out, and come back while the mouse is over where they sit. Out of combat they're as they were.")
+        "In combat the panels fade out, and come back while the mouse is over where they sit. Out of combat they're as they were. Group mana always stays, and Raid cooldowns stays in a dungeon or raid.")
     y = y - 24
     K.Check(page, "Hide in battlegrounds", x, y,
         function() return db.hideInBattlegrounds ~= false end,
