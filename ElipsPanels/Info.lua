@@ -665,7 +665,12 @@ ShowTip = function()
     if not (tip and panel) or (menu and menu:IsShown()) then
         return
     end
-    tip:SetOwner(panel, "ANCHOR_BOTTOM", 0, -4)
+    -- Where your tooltips go (the game's spot, or wherever a tooltip addon
+    -- puts it), not hanging off the bar.
+    local default = rawget(_G, "GameTooltip_SetDefaultAnchor")
+    if not (default and pcall(default, tip, panel)) then
+        tip:SetOwner(panel, "ANCHOR_BOTTOM", 0, -4)
+    end
     tip:SetText("Information", 1, 1, 1)
     local hour, minute = Call("GetGameTime")
     hour, minute = ns.Num(hour), ns.Num(minute)
