@@ -63,6 +63,18 @@ In a fight, on a target you can attack, your threat on it shows above the target
 
 The panel isn't moved with the others: it sits on the target frame and goes where that goes. It follows "Hide in battlegrounds".
 
+## Boss checklist
+
+A panel for the minute before a pull, in raids:
+
+- **The next boss**, with its creature type and terrain (by the boss guides). Click its name to pick another; outside a raid, picking one is only a look at it.
+- **The consumables you still need**: to use (with how many you have), running out (with the time left), or none left. They're the ones in the ArchDruid sets you have ticked as shown; without ArchDruid it looks for a flask and food. What's ready is only counted, or listed too (a setting).
+- **The trinkets** your TrinketSwapper rules want for that boss: OK, "put it on" (click the line to do it), or "not with you".
+- **Your own items for a boss**: drop one from your bags on the panel (a resistance potion, say) and it's checked for that boss. Right-click it there to take it off.
+- **Your own note**, one for each boss: click it to write.
+
+It puts itself away in a fight (your buffs can't be read in one) and comes back after it, for the next boss. The next boss and the trinkets come from the addon **TrinketSwapper**; a raid hides from addons which boss you're looking at, so it goes by the order you did them in last time. The Checklist tab says where it shows (raids, dungeons too, or everywhere); `/ep checklist` shows it anywhere or puts it away; `/ep move` moves it. Notes and items are kept for each character.
+
 ## Leveling panel
 
 A small panel of numbers for the session, the kind the "XP per hour" WeakAuras show. It uses the information bar's session, which starts when you log in.
@@ -117,6 +129,7 @@ At the level cap it shows gold instead:
 | `/ep group test` | Both group panels with a made-up raid for a minute (`/ep group reset`: forget the cooldowns seen) |
 | `/ep rebuff` | Shows or hides the Rebuff List (`test`, `test raid`: a made-up group; `watch`: pin your target for Thorns; `bind KEY`, `unbind`: the buff key) |
 | `/ep threat` | Shows or hides the threat panel |
+| `/ep checklist` | Shows the boss checklist anywhere, or puts it away |
 | `/ep leveling` | Shows or hides the leveling panel (`reset`: a new session; `played`: ask the game again for the time at this level) |
 | `/ep status` | How each panel stands |
 
@@ -138,6 +151,7 @@ These panels were part of ArchDruid. The first time each runs here, the settings
 | `Rebuff.lua` | The Rebuff List and its buff key |
 | `Threat.lua` | The threat panel above the target frame |
 | `XPBuffs.lua` | The Leveling panel's food and camp rows, and their notices |
+| `Checklist.lua` | The boss checklist |
 | `Leveling.lua` | The leveling panel (and its gold figures at the level cap) |
 | `Bindings.xml` | The buff key's place under Key Bindings |
 | `Options.lua` | The settings window |

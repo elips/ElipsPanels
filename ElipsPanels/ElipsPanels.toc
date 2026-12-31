@@ -1,9 +1,9 @@
 ## Interface: 16001
 ## Title: ElipsPanels
-## Notes: The suite's small panels in one addon, each shown or hidden as you like: the information bar (time, latency, FPS, gold and XP per hour, durability, bags, currencies) the chase list (things to go after, with how to get each), group mana and raid cooldowns, the Rebuff List (who needs your buffs, a click or one key to cast them), and the threat panel above the target frame.
+## Notes: The suite's small panels in one addon, each shown or hidden as you like: the information bar (time, latency, FPS, gold and XP per hour, durability, bags, currencies) the chase list (things to go after, with how to get each), group mana and raid cooldowns, the Rebuff List (who needs your buffs, a click or one key to cast them), the threat panel above the target frame, and the boss checklist (what you still need before a pull).
 ## Author: elips
-## Version: 1.11.1
-## OptionalDeps: ElipsUI
+## Version: 1.12.0
+## OptionalDeps: ElipsUI, TrinketSwapper, ArchDruid
 ## Category: Interface
 ## IconTexture: Interface\AddOns\ElipsPanels\Media\ElipsPanels
 ## SavedVariables: ElipsPanelsDB
@@ -19,4 +19,5 @@ Rebuff.lua
 Threat.lua
 Leveling.lua
 XPBuffs.lua
+Checklist.lua
 Options.lua

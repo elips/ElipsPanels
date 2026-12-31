@@ -42,7 +42,7 @@ local function Show(key)
 end
 
 local function Build()
-    window = K.Window("ElipsPanelsOptions", "ElipsPanels", 680, 440)
+    window = K.Window("ElipsPanelsOptions", "ElipsPanels", 776, 464)
     local x = 14
     for _, tab in ipairs(tabs) do
         local width = 26 + #tab.title * 7
@@ -506,4 +506,39 @@ ns.AddTab("leveling", "Leveling", function(page, x, y)
     end, "Starts the session again: XP per hour, gold per hour, the loot tally and the kills. (The information bar's figures start again with it.)")
     y = y - 34
     K.Para(page, "The time at this level is counted by the panel from now on. The first time, for each character, the game is asked for it once, and prints its /played lines in chat as it answers.", x, y, 620)
+end)
+
+------------------------------------------------------------------------------
+-- Boss checklist
+------------------------------------------------------------------------------
+
+ns.panelSwitches[#ns.panelSwitches + 1] = { "Boss checklist",
+    function() return ns.ChecklistSettings().show ~= false end,
+    function(checked)
+        ns.ChecklistSettings().show = checked
+        ns.UpdateChecklist()
+    end,
+    "Before a pull in a raid: the next boss, its type and terrain, the consumables you still need, the trinkets for it and your own note. /ep checklist shows it anywhere." }
+
+local CHECK_WHERE = { { "raid", "Raids" }, { "instance", "Dungeons and raids" }, { "always", "Everywhere" } }
+
+ns.AddTab("checklist", "Checklist", function(page, x, y)
+    local checklist = ns.ChecklistSettings()
+    y = K.Para(page, "For the minute before a pull: the next boss with its type and terrain, the consumables you still have to use or carry none of, the trinkets your TrinketSwapper rules want for it, and your own note. It puts itself away in a fight.", x, y, 560)
+    y = y - 4
+    y = K.Para(page, "Click the boss's name to pick another. Click the note to write one; each boss has its own. Drop an item from your bags on the panel to have it checked for that boss too (right-click it there to take it off).", x, y, 560)
+    y = y - 4
+    y = K.Para(page, "The consumables are the ones in the ArchDruid sets you have ticked as shown (without ArchDruid: a flask and food). The boss and the trinkets come from TrinketSwapper: /ts rules.", x, y, 560)
+    y = y - 8
+    Choice(page, "Show it in", x, y, CHECK_WHERE,
+        function() return checklist.where or "raid" end,
+        function(value) checklist.where = value ns.UpdateChecklist() end)
+    y = y - 30
+    K.Check(page, "List what's ready too", x, y,
+        function() return checklist.ready == true end,
+        function(checked) checklist.ready = checked ns.UpdateChecklist() end,
+        "Off: only what's missing is listed, with a count of what's ready.")
+    y = y - 32
+    K.Button(page, "Show it now", 110, x, y, function() ns.commands.checklist() end,
+        "Up now, wherever you are; again puts it away. Same as /ep checklist.")
 end)
