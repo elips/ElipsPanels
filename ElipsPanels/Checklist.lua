@@ -13,7 +13,8 @@
 --
 -- Where it comes from: the boss, the terrain and the trinkets from
 -- TrinketSwapper (its rules, its list of bosses); the consumables from
--- ArchDruid's sets. Without ArchDruid it looks for a flask and food only;
+-- your class HUD's sets (ArchDruid, WarLord). Without one it looks for a
+-- flask and food only;
 -- without TrinketSwapper there are no bosses or trinkets, and one note.
 --
 -- Click the boss's name to pick another: in the raid that becomes the next
@@ -65,9 +66,16 @@ local function Swapper()
     return type(api) == "table" and api or nil
 end
 
-local function Druid()
-    local api = rawget(_G, "ArchDruidAPI")
-    return type(api) == "table" and type(api.Consumes) == "function" and api or nil
+-- The class HUD with a list of consumables (each only speaks up on a
+-- character of its class).
+local function HUD()
+    for _, name in ipairs({ "ArchDruidAPI", "WarLordAPI" }) do
+        local api = rawget(_G, name)
+        if type(api) == "table" and type(api.Consumes) == "function" then
+            return api
+        end
+    end
+    return nil
 end
 
 -- The boss it's about, and whether that's really the next one.
@@ -138,9 +146,9 @@ end
 local STATE_ORDER = { "have", "missing", "soon", "none", "ready" }
 local function Consumables(into)
     local list
-    local druid = Druid()
-    if druid then
-        local ok, got = pcall(druid.Consumes)
+    local hud = HUD()
+    if hud then
+        local ok, got = pcall(hud.Consumes)
         list = ok and got or nil
     else
         list = Basics()
@@ -607,9 +615,9 @@ ns.commands.check = ns.commands.checklist
 
 ns.statusParts[#ns.statusParts + 1] = function()
     local boss, isNext = Boss()
-    return string.format("Boss checklist: %s | now: %s | boss: %s%s | TrinketSwapper: %s, ArchDruid's consumables: %s",
+    return string.format("Boss checklist: %s | now: %s | boss: %s%s | TrinketSwapper: %s, class HUD's consumables: %s",
         Settings().show == false and "off" or "on", tostring(status.now), boss and boss.name or "none",
-        boss and not isNext and " (just looking)" or "", Swapper() and "found" or "not found", Druid() and "found" or "not found")
+        boss and not isNext and " (just looking)" or "", Swapper() and "found" or "not found", HUD() and "found" or "not found")
 end
 
 ns.ChecklistInternals = { Panel = function() return panel end, Rows = rows, Note = function() return noteWindow end }

@@ -528,7 +528,7 @@ ns.AddTab("checklist", "Checklist", function(page, x, y)
     y = y - 4
     y = K.Para(page, "Click the boss's name to pick another. Click the note to write one; each boss has its own. Drop an item from your bags on the panel to have it checked for that boss too (right-click it there to take it off).", x, y, 560)
     y = y - 4
-    y = K.Para(page, "The consumables are the ones in the ArchDruid sets you have ticked as shown (without ArchDruid: a flask and food). The boss and the trinkets come from TrinketSwapper: /ts rules.", x, y, 560)
+    y = K.Para(page, "The consumables are the ones in the sets you have ticked as shown in ArchDruid or WarLord (without either: a flask and food). The boss and the trinkets come from TrinketSwapper: /ts rules.", x, y, 560)
     y = y - 8
     Choice(page, "Show it in", x, y, CHECK_WHERE,
         function() return checklist.where or "raid" end,

@@ -68,7 +68,7 @@ The panel isn't moved with the others: it sits on the target frame and goes wher
 A panel for the minute before a pull, in raids:
 
 - **The next boss**, with its creature type and terrain (by the boss guides). Click its name to pick another; outside a raid, picking one is only a look at it.
-- **The consumables you still need**: to use (with how many you have), running out (with the time left), or none left. They're the ones in the ArchDruid sets you have ticked as shown; without ArchDruid it looks for a flask and food. What's ready is only counted, or listed too (a setting).
+- **The consumables you still need**: to use (with how many you have), running out (with the time left), or none left. They're the ones in the sets you have ticked as shown in ArchDruid or WarLord; without either it looks for a flask and food. What's ready is only counted, or listed too (a setting).
 - **The trinkets** your TrinketSwapper rules want for that boss: OK, "put it on" (click the line to do it), or "not with you".
 - **Your own items for a boss**: drop one from your bags on the panel (a resistance potion, say) and it's checked for that boss. Right-click it there to take it off.
 - **Your own note**, one for each boss: click it to write.
