@@ -113,6 +113,12 @@ local GREEN, YELLOW, ORANGE, RED = { 0.25, 1, 0.25 }, { 1, 0.9, 0.2 }, { 1, 0.55
 ns.threatStatus = "not shown yet"
 
 local function TargetBox()
+    -- ElipsFrames' target frame, while it has one up: over its cast bar and buffs.
+    local api = rawget(_G, "ElipsFramesAPI")
+    local ours = type(api) == "table" and api.Frame and api.Frame("target")
+    if ours then
+        return ours, ours, true
+    end
     local frame = _G.TargetFrame
     if not frame then
         return nil
@@ -124,7 +130,7 @@ end
 local threatPanel, threatValue, threatNote
 
 local function CreateThreatPanel()
-    local box, targetFrame = TargetBox()
+    local box, targetFrame, room = TargetBox()
     if not box then
         ns.threatStatus = "no target frame"
         return
@@ -135,7 +141,18 @@ local function CreateThreatPanel()
     end
     panel:SetSize(60, 18)
     -- Just above the gold box around the target's name.
-    panel:SetPoint("BOTTOM", box, "TOP", 0, 24)
+    if room then
+        -- (As large as ever: those frames have a scale of their own.)
+        local function Over()
+            panel:SetScale(UIParent:GetEffectiveScale() / targetFrame:GetEffectiveScale())
+            panel:ClearAllPoints()
+            panel:SetPoint("BOTTOMLEFT", box, "TOPLEFT", 0, ElipsFramesAPI.TopRoom("target") + 6)
+        end
+        Over()
+        ElipsFramesAPI.OnLayout(Over)
+    else
+        panel:SetPoint("BOTTOM", box, "TOP", 0, 24)
+    end
     panel:SetFrameStrata("MEDIUM")
     if panel.SetBackdrop then
         panel:SetBackdrop(THREAT_PANEL)
